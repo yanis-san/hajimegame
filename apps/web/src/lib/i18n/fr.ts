@@ -121,6 +121,9 @@ export const fr = {
 	'results.title': 'Résultats',
 	'results.winner': '{name} gagne',
 	'results.you': 'Tu gagnes',
+	'results.vocabularyNote':
+		'Score de vocabulaire : la vitesse, la difficulté et la longueur des mots.',
+	'results.bestVocabulary': 'Meilleur vocabulaire',
 	'results.score': '{n} pts',
 	'results.words.one': '{n} mot',
 	'results.words.other': '{n} mots',

@@ -43,6 +43,9 @@ test('a finished game can be reviewed with all its words, then found again in th
 	expect(errors).toEqual([]);
 	expect(errors).toEqual([]);
 	await expect(host.page.getByText('Partie enregistrée dans ton historique')).toBeVisible();
+	// without a clock the points are the score of the vocabulary, and the best one gets its own title
+	await expect(host.page.getByText('Score de vocabulaire')).toBeVisible();
+	await expect(host.page.getByText('Meilleur vocabulaire')).toHaveCount(1);
 
 	// "Revoir la partie" lists every word of the game with who played it
 	await host.page.getByRole('button', { name: 'Revoir la partie' }).click();

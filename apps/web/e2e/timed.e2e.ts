@@ -36,7 +36,10 @@ test('timed game: choose a duration, see the clock, an explosion takes points an
 	await expect(host.page.locator('.slot .gone')).toHaveCount(0);
 	await expect(host.page.locator('.slot .lives')).toHaveCount(0);
 
-	// a word still scores
+	// a timed game shows the points of every player, inside the screen, and a word still scores
+	await expect(host.page.locator('.slot .score')).toHaveCount(2);
+	for (const score of await host.page.locator('.slot .score').all())
+		await expect(score).toBeVisible();
 	await host.page.waitForTimeout(300);
 	const hostInput = host.page.getByLabel('Un mot avec');
 	const active = (await hostInput.getAttribute('placeholder')) === 'À toi !' ? host : guest;

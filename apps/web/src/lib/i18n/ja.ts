@@ -122,6 +122,8 @@ export const ja: Record<MessageKey, string> = {
 	'results.title': '結果',
 	'results.winner': '{name}の勝ち',
 	'results.you': 'あなたの勝ち',
+	'results.vocabularyNote': '語彙スコア：答えの速さ、難しさ、言葉の長さで決まります。',
+	'results.bestVocabulary': '語彙王',
 	'results.score': '{n}点',
 	'results.words.one': '{n}語',
 	'results.words.other': '{n}語',

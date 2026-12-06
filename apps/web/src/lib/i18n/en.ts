@@ -123,6 +123,8 @@ export const en: Record<MessageKey, string> = {
 	'results.title': 'Results',
 	'results.winner': '{name} wins',
 	'results.you': 'You win',
+	'results.vocabularyNote': 'Vocabulary score: the speed, difficulty and length of the words.',
+	'results.bestVocabulary': 'Best vocabulary',
 	'results.score': '{n} pts',
 	'results.words.one': '{n} word',
 	'results.words.other': '{n} words',

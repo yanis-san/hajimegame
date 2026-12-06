@@ -98,6 +98,11 @@ again** (rounded), after **70%** a **fifth less**, in between it is worth the wh
 (never taken from the client); the round trip the client reports in its `ping` (`rtt`, ms; the best one it measured)
 is credited to it, at most 250 ms, so a bad connection does not cost points. The deadline itself is never moved.
 
+**Showing the points.** The points decide the winner only in a timed game, so only there are they shown during the
+game. In a game without a clock the last survivor wins: the points are shown in the recap as the *vocabulary score* (speed,
+difficulty and length of the words), and the player with the most points (then the most words; shared when equal; nobody
+when nobody scored) gets the *best vocabulary* title next to the win.
+
 ## Timed games
 
 `settings.duration` is `0` (no clock: the last player alive wins, as before) or `120`, `180`, `300` seconds. With a clock

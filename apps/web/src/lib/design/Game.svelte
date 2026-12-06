@@ -233,6 +233,7 @@
 					active={player.id === store.turn?.player_id && store.phase === 'playing'}
 					maxLives={store.settings.lives}
 					timed={store.settings.duration > 0}
+					showScore={store.settings.duration > 0}
 					typing={store.typing}
 					compact={compact || crowded}
 				/>

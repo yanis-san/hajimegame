@@ -5,6 +5,7 @@
 	import { haptic } from '#lib/game/haptics.ts';
 	import type { GameSession } from '#lib/game/session.svelte.ts';
 	import { buildSavedGame, loadHistory, saveGame } from '#lib/game/history.ts';
+	import { bestVocabulary } from '#lib/game/vocabulary.ts';
 	import { sfx } from '#lib/game/sfx.ts';
 	import Avatar from './Avatar.svelte';
 	import Button from './Button.svelte';
@@ -24,6 +25,9 @@
 	let saved = $state(false);
 
 	const rows = $derived(store.results ?? []);
+	// a game with a clock is won on points; without one the last survivor wins and the points tell about the words
+	const timed = $derived(store.settings.duration > 0);
+	const best = $derived(timed ? new Set<string>() : bestVocabulary(rows));
 	// First show the seat order, then let the rows slide into their final places (animate:flip).
 	const list = $derived(
 		ordered
@@ -83,6 +87,7 @@
 		</div>
 	</div>
 
+	{#if !timed}<p class="vocab-note">{t('results.vocabularyNote')}</p>{/if}
 	<ol class="rank card">
 		{#each list as row (row.player_id)}
 			{@const p = store.player(row.player_id)}
@@ -97,6 +102,7 @@
 				<Avatar id={p?.avatar ?? row.avatar} size={44} label={false} />
 				<span class="who">
 					<strong>{p?.name ?? row.name}</strong>
+					{#if best.has(row.player_id)}<span class="best">{t('results.bestVocabulary')}</span>{/if}
 					<small
 						>{row.longest
 							? t('results.longest', { word: row.longest })
@@ -212,6 +218,26 @@
 	small {
 		opacity: 0.85;
 		font-family: var(--font-kana);
+	}
+	.best {
+		justify-self: start;
+		align-self: start;
+		width: fit-content;
+		margin: 0.1rem 0;
+		padding: 0 0.45rem 0.05rem;
+		background: var(--kinpaku);
+		color: var(--sumi);
+		border: 2px solid var(--sumi);
+		border-radius: 6px;
+		font-size: 0.68rem;
+		font-weight: 800;
+		white-space: nowrap;
+	}
+	.vocab-note {
+		margin: 0;
+		text-align: center;
+		color: var(--text-mute);
+		font-size: 0.85rem;
 	}
 	.score {
 		font-family: var(--font-mono);

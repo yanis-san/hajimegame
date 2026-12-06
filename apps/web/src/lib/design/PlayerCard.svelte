@@ -16,7 +16,8 @@
 		maxLives = 3,
 		typing = '',
 		compact = false,
-		timed = false
+		timed = false,
+		showScore = true
 	}: {
 		player: PlayerView;
 		you?: boolean;
@@ -27,6 +28,8 @@
 		compact?: boolean;
 		/** a timed game has no lives: the tile shows the score only */
 		timed?: boolean;
+		/** a game without a clock does not show the points while it is played: the last one alive wins, not the best score */
+		showScore?: boolean;
 	} = $props();
 
 	const out = $derived(!player.alive);
@@ -53,7 +56,9 @@
 			<span class="typing" aria-hidden="true">{typing}</span>
 		{/if}
 	</div>
-	<span class="score" aria-label="{player.score} points">{player.score}</span>
+	{#if showScore}
+		<span class="score" aria-label="{player.score} points">{player.score}</span>
+	{/if}
 </div>
 
 <style>
