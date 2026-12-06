@@ -3,7 +3,7 @@
 #   docker build -f apps/web/Dockerfile .
 # Base images are pinned by digest (see apps/server/Dockerfile).
 
-FROM node:24-slim@sha256:dc26ae92c9fb15cf6b1d63e20f0944b2efe0f115b20e00be48fb23fceb061c54 AS build
+FROM node:26-slim@sha256:0266f6c9d930c7e62881a56f737231ea23fc02b0e96703da0784a09032f71389 AS build
 RUN corepack enable
 WORKDIR /repo
 # dependencies first: this layer is rebuilt only when a manifest or the lock file changes
@@ -25,7 +25,7 @@ ARG VITE_ACCOUNTS=off
 ENV VITE_ACCOUNTS=$VITE_ACCOUNTS
 RUN pnpm --filter web build
 
-FROM node:24-slim@sha256:dc26ae92c9fb15cf6b1d63e20f0944b2efe0f115b20e00be48fb23fceb061c54 AS runtime
+FROM node:26-slim@sha256:0266f6c9d930c7e62881a56f737231ea23fc02b0e96703da0784a09032f71389 AS runtime
 # Security fixes the base image does not have yet (Debian published them after the image was built). Only the
 # packages named by the vulnerability scan are upgraded, to whatever Debian's security archive has: no version is
 # pinned on purpose, a pin would break the build the day Debian ships the next fix. Remove this when the base image
