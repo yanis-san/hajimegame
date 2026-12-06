@@ -5,7 +5,7 @@
 # proposes the new digests. The server uses no database today (rooms live in memory, or in Redis when
 # HAJIME_REDIS_URL is set), so the container only starts the web server: there is no migration step.
 
-FROM python:3.13-slim-bookworm@sha256:a5a7017efc5969e00ae2b91c8eb0631049a569652aa4ffc4501769049ae45c72 AS build
+FROM python:3.15-slim-bookworm@sha256:498829c717b1e59fc42f0e7865eafe4e04ca0f70a3769d4ae70ba218df54507c AS build
 COPY --from=ghcr.io/astral-sh/uv:0.13@sha256:96f40d3904aad8d0bd010539001d36c8e2188b981e1334471a90c4a1d93bb490 /uv /usr/local/bin/uv
 WORKDIR /app
 ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy UV_PYTHON_DOWNLOADS=never
@@ -16,7 +16,7 @@ COPY apps/server/app ./app
 # `alembic upgrade head` runs from this image at deployment time (see deploy/deploy.sh)
 COPY apps/server/alembic.ini ./
 
-FROM python:3.13-slim-bookworm@sha256:a5a7017efc5969e00ae2b91c8eb0631049a569652aa4ffc4501769049ae45c72 AS runtime
+FROM python:3.15-slim-bookworm@sha256:498829c717b1e59fc42f0e7865eafe4e04ca0f70a3769d4ae70ba218df54507c AS runtime
 # Security fixes the base image does not have yet (Debian published them after the image was built). Only the
 # packages named by the vulnerability scan are upgraded, to whatever Debian's security archive has: no version is
 # pinned on purpose, a pin would break the build the day Debian ships the next fix. Remove this when the base image
