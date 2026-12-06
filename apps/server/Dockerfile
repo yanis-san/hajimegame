@@ -17,6 +17,12 @@ COPY apps/server/app ./app
 COPY apps/server/alembic.ini ./
 
 FROM python:3.13-slim-bookworm@sha256:a5a7017efc5969e00ae2b91c8eb0631049a569652aa4ffc4501769049ae45c72 AS runtime
+# Security fixes the base image does not have yet (Debian published them after the image was built). Only the
+# packages named by the vulnerability scan are upgraded, to whatever Debian's security archive has: no version is
+# pinned on purpose, a pin would break the build the day Debian ships the next fix. Remove this when the base image
+# digest above already contains them (the scan then passes without it).
+# hadolint ignore=DL3008
+RUN apt-get update  && apt-get install -y --no-install-recommends --only-upgrade     libpam-modules libpam-modules-bin libpam-runtime libpam0g libzstd1 zlib1g  && rm -rf /var/lib/apt/lists/*
 # The system pip, setuptools and wheel are build tools: the app runs from its own virtualenv and never needs them,
 # so they are removed (they and the libraries pip vendors are a regular source of vulnerability reports).
 RUN groupadd --gid 10001 hajime \

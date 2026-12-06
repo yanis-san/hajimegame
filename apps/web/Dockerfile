@@ -26,6 +26,12 @@ ENV VITE_ACCOUNTS=$VITE_ACCOUNTS
 RUN pnpm --filter web build
 
 FROM node:24-slim@sha256:dc26ae92c9fb15cf6b1d63e20f0944b2efe0f115b20e00be48fb23fceb061c54 AS runtime
+# Security fixes the base image does not have yet (Debian published them after the image was built). Only the
+# packages named by the vulnerability scan are upgraded, to whatever Debian's security archive has: no version is
+# pinned on purpose, a pin would break the build the day Debian ships the next fix. Remove this when the base image
+# digest above already contains them (the scan then passes without it).
+# hadolint ignore=DL3008
+RUN apt-get update  && apt-get install -y --no-install-recommends --only-upgrade     libpam-modules libpam-modules-bin libpam-runtime libpam0g libzstd1 zlib1g  && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 # The app only needs `node`. The package managers that ship with the base image (npm, yarn, corepack) are never
 # used at runtime and carry their own vulnerabilities, so they are removed: less to patch, less to attack.
